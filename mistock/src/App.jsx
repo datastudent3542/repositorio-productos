@@ -17,7 +17,7 @@ function App() {
         <Route path="*" element={<NoEncontrada/>} />
       </Routes>
     </>
-  );  
+  );
 }
 
 export default App;
