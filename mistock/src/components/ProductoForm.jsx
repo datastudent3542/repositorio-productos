@@ -49,11 +49,11 @@ function ProductoForm({ onAgregar }) {
 
   return (
     <form className="card card-body mb-4 shadow-sm" onSubmit={enviar} noValidate>
-      <h5></h5>
+      <h5 className="mb-3">Agregar producto</h5>
 
       {errores.length > 0 && (
-        <div>
-          <ul>
+        <div className="alert alert-danger">
+          <ul className="mb-0">
             {errores.map((msg, i) => <li key={i}>{msg}</li>)}
           </ul>
         </div>

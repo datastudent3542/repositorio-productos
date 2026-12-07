@@ -1,35 +1,8 @@
 import ProductoCard from "../components/ProductoCard";
-import { useState } from "react";
+import ProductoForm from "../components/ProductoForm";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
-const eliminar = (id) => {
-  if (!window.confirm("¿Desea eliminar este producto seleccionado?")) return;
-  setProductos(productos.filter((p) => p.id !== id));
-};
-
-const agregar = (nuevo) => {
-  setProductos([...productos, nuevo]);
-};
-
-<ProductoForm onAgregar={agregar} />
-
-const cambiarStock = (id, delta) => {
-  setProductos (
-    productos.map((p) => {
-      if (p.id !== id) return p;
-      const nuevo = p.stock + delta;
-
-      if (nuevo < 0) return p;
-      return {...p, stock: nuevo };
-    })
-  );
-};
-
-<ProductoCard 
-  key={p.id}
-  producto={p}
-  onEliminar={eliminar}
-  onStock={cambiarStock} />
-
+// Declarando el estado con productos de ejemplo
 const INICIALES = [
   {
     id: 1, 
@@ -45,7 +18,8 @@ const INICIALES = [
     precio: 129990, 
     stock: 5 
   },
-  {id: 3, 
+  {
+    id: 3, 
     nombre: "Mouse inalámbrico", 
     categoria: "Periféricos", 
     precio: 14990, 
@@ -53,15 +27,51 @@ const INICIALES = [
   },
 ];
 
+const soloValidos = (datos) =>
+    Array.isArray(datos)
+    ? datos.filter((p) => p && typeof p.nombre === "string" && p.id)
+    : INICIALES;
+
 function Productos() {
-  const [productos, setProductos] = useState(INICIALES);
+  const [productos, setProductos] = useLocalStorage(
+    "productos", 
+    INICIALES, 
+    soloValidos
+  );
+
+  const eliminar = (id) => {
+    if (!window.confirm("¿Desea eliminar este producto seleccionado?")) return;
+    setProductos(productos.filter((p) => p.id !== id));
+  };
+  const agregar = (nuevo) => {
+    setProductos([...productos, nuevo]);
+  };
+  <ProductoForm onAgregar={agregar}></ProductoForm>
+
+  const cambiarStock = (id, delta) => {
+    setProductos (
+      productos.map((p) => {
+        if (p.id !== id) return p;
+        const nuevo = p.stock + delta;
+
+        if (nuevo < 0) return p;
+        return {...p, stock: nuevo };
+      })
+    );
+  };
+  <ProductoCard>
+    key={p.id}
+    producto={p}
+    onEliminar={eliminar}
+    onStock={cambiarStock}
+  </ProductoCard>
 
   return (
-    <div class="container">
+    <div className="container">
       <h2 className="mb-4">Catálogo ({productos.lenght})</h2>
-
+      {/*Se muestra aviso si es que no hay productos*/}
       {productoes.length === 0 && (
-        <div>
+        <div className="alert alert-secondary">
           Todavia no hay productos. Agrega el primero con el formulario.
         </div>
       )}
@@ -74,5 +84,4 @@ function Productos() {
     </div>
   );
 }
-
 export default Productos;

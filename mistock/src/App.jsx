@@ -8,6 +8,7 @@ import NoEncontrada from "./pages/NoEncontrada";
 function App() {
   return (
     <>
+      {/*Menú va fuera de Routes*/}
       <Navbar/>
 
       <Routes>
